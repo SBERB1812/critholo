@@ -66,6 +66,19 @@
       border-bottom: 1px solid rgb(255 255 255 / 10%);
     }
 
+    .status-banner {
+      width: min(1120px, calc(100% - 48px));
+      margin: 8px auto 0;
+      padding: 6px 12px;
+      border: 1px solid rgb(226 165 108 / 35%);
+      border-radius: 4px;
+      background: rgb(226 165 108 / 8%);
+      color: #c5c2c4;
+      font-size: 1rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+
     .team-button {
       padding: 8px 0 8px 16px;
       border: 0;
@@ -1018,6 +1031,7 @@
 </head>
 <body>
   <div class="page">
+    <div class="status-banner" role="status">SB is currently sick and site updates are delayed for a brief moment (Most likely Sunday).</div>
     <header>
       <a class="brand" href="#" aria-label="Shattered Legends home">Shattered Legends</a>
       <div style="display: flex; align-items: center; gap: 16px;">
@@ -1047,15 +1061,14 @@
           <p class="eyebrow">A realm on the edge of myth</p>
           <div class="hero-title-row">
             <h1 id="title">Shattered <span>Legends</span></h1>
-            <p class="matt-fear">Matt Fear: 10</p>
           </div>
         </div>
         <div class="hero-content">
           <p class="intro" id="world">
             At the center of Ubradar lies a gargantuan sinkhole, known as the Undermaw…an unknowable darkness sealed below.<br /> Something strange is happening, and our heroes head on a mission to check out an odd construction…what will they uncover?
           </p>
-          <a class="hero-video" href="https://www.youtube.com/watch?v=tRnWGzjlqS0" target="_blank" rel="noopener noreferrer" aria-label="Watch Shattered Legends on YouTube">
-            <img src="https://img.youtube.com/vi/tRnWGzjlqS0/hqdefault.jpg" alt="Shattered Legends video thumbnail">
+          <a class="hero-video" href="https://www.youtube.com/watch?v=wOompxCQgCQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Shattered Legends on YouTube">
+            <img src="https://img.youtube.com/vi/wOompxCQgCQ/hqdefault.jpg" alt="Shattered Legends video thumbnail">
             <span class="hero-video-play" aria-hidden="true">▶</span>
           </a>
         </div>
@@ -1066,7 +1079,7 @@
     <section class="gallery" aria-labelledby="gallery-title">
       <p class="premiere-countdown" role="timer" aria-live="off">
         <span class="premiere-countdown-label">Time until the YouTube premiere · <span id="premiere-local-time">Loading local time…</span></span>
-        <time id="premiere-countdown" datetime="2026-11-20T18:00:00-08:00">Loading countdown…</time>
+        <time id="premiere-countdown" datetime="2026-11-27T21:00:00-05:00">Loading countdown…</time>
       </p>
       <h2 class="gallery-heading" id="gallery-title">Learn more about the characters</h2>
       <div class="gallery-grid">
@@ -1187,7 +1200,8 @@
       <b>Icons:</b> <a href="https://x.com/Quarases_" target="_blank">Quarases</a><br />
       <b>Website Review and Information:</b> <a href="https://x.com/dubbhae" target="_blank">Dubbie</a><br />
       <b>Character Stat Sheets:</b> <a href="https://x.com/victory7TCX">Seventysix</a><br />
-      <b>Trackers: </b> Aven, Dubbie, Squid, Quarases
+      <b>Stat Confirmations: <a href="https://x.com/HellYum6">Hell-Yum</a></b><br />
+      <b>Trackers: </b> Aven, Dubbie, Squid, Quarases, Hell-Yum
     </p><br /><br />
 
     <p><b>Shattered Legends Credits:</b><br />
@@ -2048,7 +2062,7 @@
       March: { Hope: 2, Fear: 2, "Hope Spent": 0, Stress: 0, "Damage Dealt": 4, "Damage Taken": 3, "Armor Spent": 2, "Stress Relieved": 0, HDYWTDT: 0, "Critical Success": 1 },
       Kaz: { Hope: 3, Fear: 0, "Hope Spent": 2, Stress: 2, "Stress Relieved": 1, "Damage Dealt": 2, "Damage Taken": 1, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 1 },
       Sil: { Hope: 2, Fear: 3, "Hope Spent": 1, "Damage Dealt": 2, "Damage Taken": 3, Stress: 0, "Stress Relieved": 0, "Armor Spent": 1, HDYWTDT: 1, "Critical Success": 0 },
-      Giryn: { Hope: 2, Fear: 2, "Hope Spent": 0, "Damage Dealt": 2, "Damage Taken": 1, Stress: 1, "Stress Relieved": 1, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 0 }
+      Giryn: { Hope: 2, Fear: 2, "Hope Spent": 0, "Damage Dealt": 2, "Damage Taken": 2, Stress: 1, "Stress Relieved": 1, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 0 }
     };
     const renderEpisodeStats = () => {
       episodeStatsCaption.textContent = `Episode ${episodeStatsSelect.value}`;
