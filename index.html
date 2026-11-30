@@ -1130,10 +1130,10 @@
                 <td>9</td>
             </tr>
             <tr><th scope="row">02</th>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
+                <td>14</td>
+                <td>11</td>
+                <td>12</td>
+                <td>14</td>
             </tr>
             <tr><th scope="row">03</th>
                 <td>—</td>
@@ -1409,8 +1409,8 @@
     <label class="news-label" for="episode-stats-select">Choose an episode</label>
     <select class="news-select" id="episode-stats-select">
       <option value="1">Episode 1: Winds of Change</option>
-      <option value="2">Episode 2</option>
-      <option value="3">Episode 3</option>
+      <option value="2">Episode 2: Terror at the Brim</option>
+      <option value="3">Episode 3: A Mysterious History</option>
       <option value="4">Episode 4</option>
       <option value="5">Episode 5</option>
       <option value="6">Episode 6</option>
@@ -1419,7 +1419,6 @@
       <table class="episode-stats-table">
         <caption id="episode-stats-caption">Episode 1</caption>
         <thead>
-          <tr>
             <th scope="col">Character</th>
             <th scope="col">Hope</th>
             <th scope="col">Fear</th>
@@ -1465,8 +1464,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">1</th><td>Prepare</td><td>Tend to Wounds<br />Prepare</td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">1</th><td>Prepare<br />Clear Stress</td><td>Tend to Wounds;<br />Prepare</td><td>Tend Wounds<br />Clear Stress</td><td>Tend Wounds<br />Repair Armor</td><td>Tend Wounds<br />Clear Stress</td></tr>
+          <tr><th scope="row">2</th><td>Repair Armor<br />Clear Stress</td><td>Tend Wounds<br />Repair Armor<br />Clear Stress</td><td>Tend Wounds<br />Clear Stress</td><td>Tend Wounds<br />Repair Armor</td><td>Tend Wounds<br />Repair Armor</td></tr>
           <tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td></tr>
           <tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td></tr>
           <tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td></tr>
@@ -2058,11 +2057,20 @@
       "Critical Success",
     ];
     const episodeStatValues = {
-      Florence: { Hope: 5, Fear: 2, "Hope Spent": 3, "Damage Dealt": 2, "Damage Taken": 1, Stress: 1, "Stress Relieved": 0, "Armor Spent": 0, HDYWTDT: 0, "Critical Success": 0 },
-      March: { Hope: 2, Fear: 2, "Hope Spent": 0, Stress: 0, "Damage Dealt": 4, "Damage Taken": 3, "Armor Spent": 2, "Stress Relieved": 0, HDYWTDT: 0, "Critical Success": 1 },
-      Kaz: { Hope: 3, Fear: 0, "Hope Spent": 2, Stress: 2, "Stress Relieved": 1, "Damage Dealt": 2, "Damage Taken": 1, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 1 },
-      Sil: { Hope: 2, Fear: 3, "Hope Spent": 1, "Damage Dealt": 2, "Damage Taken": 3, Stress: 0, "Stress Relieved": 0, "Armor Spent": 1, HDYWTDT: 1, "Critical Success": 0 },
-      Giryn: { Hope: 2, Fear: 2, "Hope Spent": 0, "Damage Dealt": 2, "Damage Taken": 2, Stress: 1, "Stress Relieved": 1, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 0 }
+      1: {
+        Florence: { Hope: 5, Fear: 2, "Hope Spent": 4, "Damage Dealt": 2, "Damage Taken": 0, Stress: 1, "Stress Relieved": 1, "Armor Spent": 0, HDYWTDT: 0, "Critical Success": 0 },
+        March: { Hope: 2, Fear: 2, "Hope Spent": 0, Stress: 1, "Damage Dealt": 4, "Damage Taken": 3, "Armor Spent": 2, "Stress Relieved": 0, HDYWTDT: 0, "Critical Success": 0 },
+        Kaz: { Hope: 3, Fear: 0, "Hope Spent": 2, Stress: 2, "Stress Relieved": 1, "Damage Dealt": 2, "Damage Taken": 1, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 1 },
+        Sil: { Hope: 2, Fear: 3, "Hope Spent": 1, "Damage Dealt": 2, "Damage Taken": 2, Stress: 0, "Stress Relieved": 0, "Armor Spent": 1, HDYWTDT: 1, "Critical Success": 0 },
+        Giryn: { Hope: 2, Fear: 2, "Hope Spent": 0, "Damage Dealt": 2, "Damage Taken": 2, Stress: 2, "Stress Relieved": 1, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 0 }
+      },
+      2: {
+        Florence: { Hope: 2, Fear: 1, "Hope Spent": 3, "Damage Dealt": 3, "Damage Taken": 2, Stress: 3, "Stress Relieved": 3, "Armor Spent": 2, HDYWTDT: 1, "Critical Success": 0 },
+        March: { Hope: 2, Fear: 1, "Hope Spent": 1, "Damage Dealt": 4, "Damage Taken": 2, Stress: 0, "Stress Relieved": 1, "Armor Spent": 1, HDYWTDT: 1, "Critical Success": 1 },
+        Kaz: { Hope: 3, Fear: 0, "Hope Spent": 0, "Damage Dealt": 2, "Damage Taken": 2, Stress: 3, "Stress Relieved": 3, "Armor Spent": 2, HDYWTDT: 0, "Critical Success": 0 },
+        Sil: { Hope: 3, Fear: 8, "Hope Spent": 4, "Damage Dealt": 0, "Damage Taken": 7, Stress: 1, "Stress Relieved": 1, "Armor Spent": 3, HDYWTDT: 0, "Critical Success": 2 },
+        Giryn: { Hope: 4, Fear: 1, "Hope Spent": 4, "Damage Dealt": 0, "Damage Taken": 1, Stress: 0, "Stress Relieved": 0, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 0 }
+      }
     };
     const renderEpisodeStats = () => {
       episodeStatsCaption.textContent = `Episode ${episodeStatsSelect.value}`;
@@ -2076,7 +2084,7 @@
 
         episodeStatFields.forEach((field) => {
           const cell = document.createElement("td");
-          const value = episodeStatValues[character]?.[field];
+          const value = episodeStatValues[episodeStatsSelect.value]?.[character]?.[field];
           cell.textContent = value ?? 0;
           row.append(cell);
         });
