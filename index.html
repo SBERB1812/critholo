@@ -529,6 +529,11 @@
       width: min(900px, calc(100vw - 32px));
     }
 
+    #character-references-modal {
+      width: min(1400px, calc(100vw - 32px));
+      height: min(900px, calc(100vh - 32px));
+    }
+
     #external-websites-modal {
       width: min(900px, calc(100vw - 32px));
     }
@@ -572,6 +577,83 @@
       border: 1px solid rgb(255 255 255 / 10%);
       border-radius: 4px;
       background: rgb(255 255 255 / 3%);
+    }
+
+    .character-reference-preview {
+      display: grid;
+      min-height: 720px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 4px;
+      background: rgb(255 255 255 / 3%);
+    }
+
+    .character-reference-preview h3 {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      width: 100%;
+      margin: 0;
+      padding: 16px 18px 0;
+      color: #e2a56c;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      z-index: 1;
+    }
+
+    .character-reference-images {
+      display: flex;
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+      max-height: 720px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      overflow-y: auto;
+      padding: 48px 12px 12px;
+    }
+
+    .character-reference-image {
+      width: 100%;
+      height: auto;
+      max-height: 620px;
+      object-fit: contain;
+    }
+
+    .character-reference-image-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .character-reference-image-button:focus-visible {
+      outline: 2px solid #e2a56c;
+      outline-offset: 3px;
+    }
+
+    #character-reference-full-view {
+      width: min(1600px, calc(100vw - 32px));
+    }
+
+    #character-reference-full-view img {
+      display: block;
+      width: 100%;
+      max-height: calc(100dvh - 120px);
+      object-fit: contain;
+    }
+
+    .character-reference-placeholder {
+      grid-column: 1;
+      grid-row: 1;
+      margin: 44px 0 0;
+      color: #929096;
+      text-align: center;
     }
 
     #external-websites-modal .location-description {
@@ -1031,7 +1113,6 @@
 </head>
 <body>
   <div class="page">
-    <div class="status-banner" role="status">SB is currently sick and site updates are delayed for a brief moment. Episode 3 soon.</div>
     <header>
       <a class="brand" href="#" aria-label="Shattered Legends home">Shattered Legends</a>
       <div style="display: flex; align-items: center; gap: 16px;">
@@ -1047,9 +1128,10 @@
 <nav class="side-menu" aria-label="Explore">
   <button class="button button-secondary" type="button" data-open-news>News</button>
       <button class="button button-secondary" type="button" data-open-merch>Merch</button>
-      <button class="button button-secondary" type="button" data-open-lore>Lore (WIP)</button>
+      <button class="button button-secondary" type="button" data-open-lore>Lore</button>
       <button class="button button-secondary" type="button" data-open-locations>Locations</button>
       <button class="button button-secondary" type="button" data-open-npcs>NPCs</button>
+      <button class="button button-secondary" type="button" data-open-character-references>Character References</button>
       <button class="button button-secondary" type="button" data-open-convention-tour>Convention Tour</button>
       <button class="button button-secondary" type="button" data-open-external-websites>Official Websites</button>
     </nav>
@@ -1067,8 +1149,8 @@
           <p class="intro" id="world">
             At the center of Ubradar lies a gargantuan sinkhole, known as the Undermaw…an unknowable darkness sealed below.<br /> Something strange is happening, and our heroes head on a mission to check out an odd construction…what will they uncover?
           </p>
-          <a class="hero-video" href="https://www.youtube.com/watch?v=wOompxCQgCQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Shattered Legends on YouTube">
-            <img src="https://img.youtube.com/vi/wOompxCQgCQ/hqdefault.jpg" alt="Shattered Legends video thumbnail">
+          <a class="hero-video" href="https://www.youtube.com/watch?v=yoTaYGcKPcA" target="_blank" rel="noopener noreferrer" aria-label="Watch Shattered Legends on YouTube">
+            <img src="https://img.youtube.com/vi/yoTaYGcKPcA/hqdefault.jpg" alt="Shattered Legends video thumbnail">
             <span class="hero-video-play" aria-hidden="true">▶</span>
           </a>
         </div>
@@ -1136,10 +1218,10 @@
                 <td>14</td>
             </tr>
             <tr><th scope="row">03</th>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
+                <td>15</td>
+                <td>7</td>
+                <td>10</td>
+                <td>8</td>
             </tr>
             <tr><th scope="row">04</th>
                 <td>—</td>
@@ -1293,8 +1375,21 @@
     <h2 id="npcs-modal-title">NPCs</h2>
     <div class="location-layout">
       <nav class="location-nav" aria-label="NPCs">
-        <button class="location-button" type="button" data-npc="shroud-matron-dellos" aria-pressed="true">Shroud Matron Dellos</button>
+        <button class="location-button" type="button" data-npc="bartender" aria-pressed="false">Bartender</button>
+        <button class="location-button" type="button" data-npc="bellablarne" aria-pressed="false">Bellablarne</button>
+        <button class="location-button" type="button" data-npc="candleheart-ray" aria-pressed="false">Candleheart Ray</button>
         <button class="location-button" type="button" data-npc="dawn-banneret-odessa" aria-pressed="false">Dawn Banneret Odessa</button>
+        <button class="location-button" type="button" data-npc="diramo" aria-pressed="false">Diramo</button>
+        <button class="location-button" type="button" data-npc="doran" aria-pressed="false">Doran</button>
+        <button class="location-button" type="button" data-npc="ebenos" aria-pressed="false">Ebenos</button>
+        <button class="location-button" type="button" data-npc="gilded-banner-bria" aria-pressed="false">Gilded Banner Bria</button>
+        <button class="location-button" type="button" data-npc="herbalist" aria-pressed="false">Herbalist</button>
+        <button class="location-button" type="button" data-npc="huntsman" aria-pressed="false">Huntsman</button>
+        <button class="location-button" type="button" data-npc="kazs-mother" aria-pressed="false">Kaz's Mother</button>
+        <button class="location-button" type="button" data-npc="klaus" aria-pressed="false">Klaus</button>
+        <button class="location-button" type="button" data-npc="mylana" aria-pressed="false">Mylana</button>
+        <button class="location-button" type="button" data-npc="rays-comrades" aria-pressed="false">Ray's Comrades</button>
+        <button class="location-button" type="button" data-npc="shroud-matron-dellos" aria-pressed="true">Shroud Matron Dellos</button>
       </nav>
       <section class="location-description" aria-live="polite" aria-atomic="true">
         <h3 id="npc-name">Shroud Matron Dellos</h3>
@@ -1317,6 +1412,8 @@
       <button class="location-button" type="button" data-lore="wardens-of-orven" aria-pressed="false">The Wardens of Orven</button>
       <button class="location-button" type="button" data-lore="regrowth" aria-pressed="false">Regrowth</button>
       <button class="location-button" type="button" data-lore="mother-liope" aria-pressed="false">Mother Liopé</button>
+      <button class="location-button" type="button" data-lore="aoruua" aria-pressed="false">Aoruua</button>
+      <button class="location-button" type="button" data-lore="tilumi" aria-pressed="false">Tilumi</button>
     </nav>
       <section class="location-description" aria-live="polite" aria-atomic="true">
         <h3 id="lore-topic-title">Yhuthos</h3>
@@ -1344,6 +1441,29 @@
       </div>
       <button class="modal-close" type="button" data-close-locations>Close</button>
     </dialog>
+
+  <dialog class="modal" id="character-references-modal" aria-labelledby="character-references-title">
+    <h2 id="character-references-title">Character References</h2>
+    <div class="location-layout">
+      <nav class="location-nav" aria-label="Character references">
+        <button class="location-button" type="button" data-character-reference="florence" data-reference-image="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/Florence%20ref.jpg" aria-pressed="true">Florence</button>
+        <button class="location-button" type="button" data-character-reference="sil" data-reference-image="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/Sil%20ref1.jpg|https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/Sil%20ref2.jpg|https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/Sil%20ref3.jpg|https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/Sil%20ref4.jpg" aria-pressed="false">Siliun "Sil" Faell</button>
+        <button class="location-button" type="button" data-character-reference="kaz" data-reference-image="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/Kaz%20ref.jpg" aria-pressed="false">Kaz Oogod</button>
+        <button class="location-button" type="button" data-character-reference="march" data-reference-image="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/March%20ref1.jpg|https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/March%20ref2.jpg" aria-pressed="false">Marchen "March" Rosemyne</button>
+        <button class="location-button" type="button" data-character-reference="giryn" data-reference-image="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/Giyrn%20ref.jpg" aria-pressed="false">Giryn</button>
+      </nav>
+      <section class="character-reference-preview" aria-live="polite" aria-atomic="true">
+        <h3 id="character-reference-name">Florence</h3>
+        <div class="character-reference-images" id="character-reference-images"></div>
+        <p class="character-reference-placeholder" id="character-reference-placeholder">Reference image coming soon</p>
+      </section>
+    </div>
+    <button class="modal-close" type="button" data-close-character-references>Close</button>
+    <dialog class="modal" id="character-reference-full-view" aria-label="Full-size character reference image">
+      <img id="character-reference-full-view-image" alt="">
+      <button class="modal-close" type="button" data-close-character-reference-full-view>Close</button>
+    </dialog>
+  </dialog>
 
   <dialog class="modal" id="convention-tour-modal" aria-labelledby="convention-tour-title">
     <h2 id="convention-tour-title">Shattered Legends Convention Tour</h2>
@@ -1411,7 +1531,7 @@
       <option value="1">Episode 1: Winds of Change</option>
       <option value="2">Episode 2: Terror at the Brim</option>
       <option value="3">Episode 3: A Mysterious History</option>
-      <option value="4">Episode 4</option>
+      <option value="4">Episode 4: At the Crossroads</option>
       <option value="5">Episode 5</option>
       <option value="6">Episode 6</option>
     </select>
@@ -1440,11 +1560,11 @@
 
   <dialog class="modal" id="misc-stats-modal" aria-labelledby="misc-stats-title">
     <h2 id="misc-stats-title">Miscellaneous Stats</h2>
-    <p><b>Kazoo Plays:</b> 7</p>
+    <p><b>Kazoo Plays:</b> 13</p>
     <p><b>Tantrums Threatened:</b> 2</p>
-    <p><b>Shade at Kaz from Giryn:</b> 6</p>
-    <p><b>WINTER IS COMING:</b> 6</p>
-    <p><b>THE END OF SUMMER IS COMING:</b> 16</p>
+    <p><b>Shade at Kaz from Giryn:</b> 9</p>
+    <p><b>WINTER IS COMING:</b> 6.5</p>
+    <p><b>THE END OF SUMMER IS COMING:</b> 16.5</p>
     <button class="modal-close" type="button" data-close-misc-stats>Close</button>
   </dialog>
 
@@ -1464,12 +1584,48 @@
           </tr>
         </thead>
         <tbody>
-          <tr><th scope="row">1</th><td>Prepare<br />Clear Stress</td><td>Tend to Wounds;<br />Prepare</td><td>Tend Wounds<br />Clear Stress</td><td>Tend Wounds<br />Repair Armor</td><td>Tend Wounds<br />Clear Stress</td></tr>
-          <tr><th scope="row">2</th><td>Repair Armor<br />Clear Stress</td><td>Tend Wounds<br />Repair Armor<br />Clear Stress</td><td>Tend Wounds<br />Clear Stress</td><td>Tend Wounds<br />Repair Armor</td><td>Tend Wounds<br />Repair Armor</td></tr>
-          <tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td></tr>
-          <tr><th scope="row">6</th><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">1</th>
+            <td>Prepare<br />Clear Stress</td>
+            <td>Tend to Wounds;<br />Prepare</td>
+            <td>Tend Wounds<br />Clear Stress</td>
+            <td>Tend Wounds<br />Repair Armor</td>
+            <td>Tend Wounds<br />Clear Stress</td>
+          </tr>
+          <tr><th scope="row">2</th>
+            <td>Repair Armor<br />Clear Stress</td>
+            <td>Tend Wounds<br />Repair Armor<br />Clear Stress</td>
+            <td>Tend Wounds<br />Clear Stress</td>
+            <td>Tend Wounds<br />Repair Armor</td>
+            <td>Tend Wounds<br />Repair Armor</td>
+          </tr>
+          <tr><th scope="row">3</th>
+            <td>Clear HP<br />Clear Stress</td>
+            <td>Clear Stress<br />Heal Kaz</td>
+            <td>Repair Armor</td>
+            <td>Clear Stress<br />Prepare</td>
+            <td>Clear HP<br />Prepare</td>
+          </tr>
+          <tr><th scope="row">4</th>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr><th scope="row">5</th>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr><th scope="row">6</th>
+            <td></td>
+            <td></td >
+            <td ></td >
+            <td ></td >
+            <td ></td >
+          </tr>
         </tbody>
       </table>
     </div>
@@ -1676,7 +1832,59 @@
       "dawn-banneret-odessa": {
         name: "Dawn Banneret Odessa",
         description: "A human guardian with short reddish hair with a gray streak on the side and a heavy scar down one chin that goes across the neck. She is a high ranking member of the Banners. Adorned to be both intimidating and well armored. She has a heavy-looking broadsword that is sheathed and a long cloak of vibrant red velvet that drifts behind her."
-      }
+      },
+      "bartender": {
+        name: "Bartender",
+        description: "An bartender full of information from those who had one too many drinks and known to Sil. Ready to divulge information for Bellablarne to the rouge."
+      },
+      "herbalist": {
+        name: "Herbalist",
+        description: "Half-elf owner of a stand that was intimidated by Sil."
+      },
+      "candleheart-ray": {
+        name: "Candleheart Ray",
+        description: "A new recruit that overdosed on fumes and tried to throw himself into the Undermaw."
+      },
+      "rays-comrades": {
+        name: "Ray's Comrades",
+        description: "Members of the Candlehearts who met with the group to deliver lore."
+      },
+      "gilded-banner-bria": {
+        name: "Gilded Banner Bria",
+        description: "Knight that was hurt with a wound to the shoulder. Kept Diramo's Axe."
+      },
+      "bellablarne": {
+        name: "Bellablarne",
+        description: "A man that Sil is looking for."
+      },
+      "kazs-mother": {
+        name: "Kaz's Mother",
+        description: "Knight or erudit that disappeared int the Undermaw 10 years ago. Came back as a monster that nearly killed Kaz."
+      },
+      "huntsman": {
+        name: "Huntsman",
+        description: "Shiori used to live with the Huntsman after her village burned down. One day, he vanished."
+      },
+      "mylana": {
+        name: "Mylana",
+        description: "Odessa's brother and a knight that was dragged beyond the Threashold by an Armored Knight, leaving their Glittercarve Dagger behind."
+      },
+      "diramo": {
+        name: "Diramo",
+        description: "A knight that died fighting for the Gilded Banner, leaving behind only their axe."
+      },
+      "ebenos" : {
+        name: "Ebenos",
+        description: "A Candleheart that is a lead archvist and grand professor that studies the Undermaw."
+      },
+      "klaus" : {
+        name: "Klaus",
+        description: "A friend of Sil's that got killed fighting soldiers with her. He was vulnerable after being touched by Sil's cursed rotting arm."
+      },
+      "doran" : {
+        name: "Doran",
+        description: "A former friend of Sil and Klaus that betrayed them and sided with the knights against them."
+      },
     };
     const npcButtons = document.querySelectorAll("[data-npc]");
     const npcName = document.querySelector("#npc-name");
@@ -1741,8 +1949,16 @@
       },
       "mother-liope": {
         title: "Mother Liopé",
-        text: "The Shroud Matron."
-      }
+        text: "Goddess that Giryn has voted herself to. Shrouded Matron of Life and Death, Mother of Rebirth and Recycling of Life."
+      },
+      tilumi: {
+        title: "Tilumi",
+        text: "Sacrified herself to eal the Undermaw portal during the Sundering. Youngest sister representing cohesion in communities, guidance, and relationships."
+      },
+      aoruua: {
+        title: "Aoruua",
+        text: "Sacrificed herself to seal the Undermaw portal during the Sundering. Eldest sister representing justice and protection."
+      },
     };
     const loreButtons = document.querySelectorAll("[data-lore]");
     const loreTopicTitle = document.querySelector("#lore-topic-title");
@@ -1771,6 +1987,73 @@
         closeModal(locationsModal);
       });
     }
+
+    const characterReferencesModal = document.querySelector("#character-references-modal");
+    const characterReferencesTrigger = document.querySelector("[data-open-character-references]");
+    if (characterReferencesTrigger && characterReferencesModal) {
+      characterReferencesTrigger.addEventListener("click", () => {
+        openModal(characterReferencesModal);
+      });
+    }
+    const characterReferencesCloseButton = document.querySelector("[data-close-character-references]");
+    if (characterReferencesCloseButton && characterReferencesModal) {
+      characterReferencesCloseButton.addEventListener("click", () => {
+        closeModal(characterReferencesModal);
+      });
+    }
+
+    const characterReferenceButtons = document.querySelectorAll("[data-character-reference]");
+    const characterReferenceName = document.querySelector("#character-reference-name");
+    const characterReferenceImages = document.querySelector("#character-reference-images");
+    const characterReferencePlaceholder = document.querySelector("#character-reference-placeholder");
+    const characterReferenceFullView = document.querySelector("#character-reference-full-view");
+    const characterReferenceFullViewImage = document.querySelector("#character-reference-full-view-image");
+    const characterReferenceFullViewClose = document.querySelector("[data-close-character-reference-full-view]");
+    characterReferenceImages.addEventListener("click", (event) => {
+      const imageButton = event.target.closest(".character-reference-image-button");
+      if (!imageButton) return;
+
+      const image = imageButton.querySelector("img");
+      characterReferenceFullViewImage.src = image.src;
+      characterReferenceFullViewImage.alt = image.alt;
+      openModal(characterReferenceFullView);
+      characterReferenceFullViewClose.focus({ preventScroll: true });
+    });
+    characterReferenceFullViewClose.addEventListener("click", () => closeModal(characterReferenceFullView));
+
+    const updateCharacterReference = (button) => {
+      characterReferenceName.textContent = button.textContent.trim();
+      const imageUrls = button.dataset.referenceImage
+        .split("|")
+        .map((url) => url.trim())
+        .filter(Boolean);
+      characterReferenceButtons.forEach((item) => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+
+      characterReferenceImages.replaceChildren();
+      if (imageUrls.length) {
+        imageUrls.forEach((imageUrl, index) => {
+          const imageButton = document.createElement("button");
+          imageButton.className = "character-reference-image-button";
+          imageButton.type = "button";
+          imageButton.setAttribute("aria-label", `View ${button.textContent.trim()} reference ${imageUrls.length > 1 ? index + 1 : ""} full size`.trim());
+          const image = document.createElement("img");
+          image.className = "character-reference-image";
+          image.src = imageUrl;
+          image.alt = `${button.textContent.trim()} reference ${imageUrls.length > 1 ? index + 1 : ""}`.trim();
+          imageButton.append(image);
+          characterReferenceImages.append(imageButton);
+        });
+        characterReferencePlaceholder.hidden = true;
+      } else {
+        characterReferencePlaceholder.hidden = false;
+      }
+    };
+    characterReferenceButtons.forEach((button) => {
+      button.addEventListener("click", () => updateCharacterReference(button));
+    });
+    updateCharacterReference(characterReferenceButtons[0]);
 
     const conventionTourModal = document.querySelector("#convention-tour-modal");
     const conventionTourTrigger = document.querySelector("[data-open-convention-tour]");
@@ -2070,6 +2353,13 @@
         Kaz: { Hope: 3, Fear: 0, "Hope Spent": 0, "Damage Dealt": 2, "Damage Taken": 2, Stress: 3, "Stress Relieved": 3, "Armor Spent": 2, HDYWTDT: 0, "Critical Success": 0 },
         Sil: { Hope: 3, Fear: 8, "Hope Spent": 4, "Damage Dealt": 0, "Damage Taken": 7, Stress: 1, "Stress Relieved": 1, "Armor Spent": 3, HDYWTDT: 0, "Critical Success": 2 },
         Giryn: { Hope: 4, Fear: 1, "Hope Spent": 4, "Damage Dealt": 0, "Damage Taken": 1, Stress: 0, "Stress Relieved": 0, "Armor Spent": 1, HDYWTDT: 0, "Critical Success": 0 }
+      },
+      3: {
+        Florence: { Hope: 3, Fear: 1, "Hope Spent": 0, "Damage Dealt": 2, "Damage Taken": 2, Stress: 2, "Stress Relieved": 2, "Armor Spent": 0, HDYWTDT: 1, "Critical Success": 1 },
+        March: { Hope: 1, Fear: 2, "Hope Spent": 0, "Damage Dealt": 3, "Damage Taken": 3, Stress: 2, "Stress Relieved": 2, "Armor Spent": 0, HDYWTDT: 0, "Critical Success": 1 },
+        Kaz: { Hope: 2, Fear: 2, "Hope Spent": 0, "Damage Dealt": 0, "Damage Taken": 5, Stress: 0, "Stress Relieved": 0, "Armor Spent": 0, HDYWTDT: 0, "Critical Success": 0 },
+        Sil: { Hope: 4, Fear: 0, "Hope Spent": 1, "Damage Dealt": 2, "Damage Taken": 0, Stress: 1, "Stress Relieved": 1, "Armor Spent": 0, HDYWTDT: 0, "Critical Success": 1 },
+        Giryn: { Hope: 5, Fear: 2, "Hope Spent": 1, "Damage Dealt": 3, "Damage Taken": 1, Stress: 0, "Stress Relieved": 0, "Armor Spent": 0, HDYWTDT: 0, "Critical Success": 1 }
       }
     };
     const renderEpisodeStats = () => {
