@@ -306,24 +306,6 @@
       padding: 0 0 76px;
     }
 
-    .premiere-countdown {
-      margin: 0 0 20px;
-      color: #e2a56c;
-      font-weight: 700;
-      font-size: 1.1rem;
-      line-height: 1.6;
-      text-align: center;
-    }
-
-    .premiere-countdown-label {
-      display: block;
-      color: #c5c2c4;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
     .gallery-heading {
       margin: 0 0 24px;
       color: #c5c2c4;
@@ -1117,6 +1099,7 @@
 </head>
 <body>
   <div class="page">
+    <p class="status-banner" role="status">Final site update will occur next year. All episodes will be rewatched and stats tracked throughout. Happy Holidays!</p>
     <header>
       <a class="brand" href="#" aria-label="Shattered Legends home">Shattered Legends</a>
       <div style="display: flex; align-items: center; gap: 16px;">
@@ -1153,8 +1136,8 @@
           <p class="intro" id="world">
             At the center of Ubradar lies a gargantuan sinkhole, known as the Undermaw…an unknowable darkness sealed below.<br /> Something strange is happening, and our heroes head on a mission to check out an odd construction…what will they uncover?
           </p>
-          <a class="hero-video" href="https://www.youtube.com/watch?v=3tPRkiaIrXQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Shattered Legends on YouTube">
-            <img src="https://img.youtube.com/vi/3tPRkiaIrXQ/hqdefault.jpg" alt="Shattered Legends video thumbnail">
+          <a class="hero-video" href="https://www.youtube.com/playlist?list=PLfOm9tVQwXCk" target="_blank" rel="noopener noreferrer" aria-label="Watch the Shattered Legends playlist on YouTube">
+            <img src="https://img.youtube.com/vi/koebTsNjCNw/hqdefault.jpg" alt="Shattered Legends video thumbnail">
             <span class="hero-video-play" aria-hidden="true">▶</span>
           </a>
         </div>
@@ -1163,10 +1146,6 @@
 
     <!--THIS IS THE ICON SELECTIONS FOR CAST-->
     <section class="gallery" aria-labelledby="gallery-title">
-      <p class="premiere-countdown" role="timer" aria-live="off">
-        <span class="premiere-countdown-label">Time until the YouTube premiere · <span id="premiere-local-time">Loading local time…</span></span>
-        <time id="premiere-countdown" datetime="2026-12-18T21:00:00-05:00">Loading countdown…</time>
-      </p>
       <h2 class="gallery-heading" id="gallery-title">Learn more about the characters</h2>
       <div class="gallery-grid">
         <button class="gallery-card" type="button" data-open-gallery="florence-modal">
@@ -1174,7 +1153,7 @@
           <span><b>Florence</b></span><br /><br /><br />
         </button>
         <button class="gallery-card" type="button" data-open-gallery="sil-modal">
-          <img class="modal-art" src="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/pfp_Sil.png" alt="Siliun "Sil" Faell from Shattered Legends" referrerpolicy="no-referrer" loading="eager">
+          <img class="modal-art" src="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/pfp_Sil.png" alt="Siliun &quot;Sil&quot; Faell from Shattered Legends" referrerpolicy="no-referrer" loading="eager">
           <span><b>Siliun "Sil" Faell</b></span><br /><br /><br />
         </button>
         <button class="gallery-card" type="button" data-open-gallery="kaz-modal">
@@ -1182,7 +1161,7 @@
           <span><b>Kaz Oogod</b></span><br /><br /><br />
         </button>
         <button class="gallery-card" type="button" data-open-gallery="march-modal">
-          <img class="modal-art" src="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/pfp_March.png" alt="Marchen "March" Rosemyne from Shattered Legends" referrerpolicy="no-referrer" loading="eager">
+          <img class="modal-art" src="https://raw.githubusercontent.com/SBERB1812/critholo/refs/heads/main/pfp_March.png" alt="Marchen &quot;March&quot; Rosemyne from Shattered Legends" referrerpolicy="no-referrer" loading="eager">
           <span><b>Marchen "March" Rosemyne</b></span><br /><br /><br />
         </button>
         <button class="gallery-card" type="button" data-open-gallery="giryn-modal">
@@ -1240,16 +1219,16 @@
                 <td>11</td>
             </tr>
             <tr><th scope="row">06</th>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td >
+                <td>12</td>
+                <td>12</td>
+                <td>22</td>
+                <td>25</td >
             </tr >
             <tr><th scope="row">TOTAL:</th>
-                <td>63</td>
-                <td>47</td>
-                <td>72</td>
-                <td>43</td >
+                <td>75</td>
+                <td>59</td>
+                <td>94</td>
+                <td>68</td >
             </tr >
           </tbody>
         </table>
@@ -2303,39 +2282,6 @@
     const episodeStatsSelect = document.querySelector("#episode-stats-select");
     const episodeStatsBody = document.querySelector("#episode-stats-body");
     const episodeStatsCaption = document.querySelector("#episode-stats-caption");
-    const premiereCountdown = document.querySelector("#premiere-countdown");
-    const premiereTime = new Date(premiereCountdown.dateTime).getTime();
-    document.querySelector("#premiere-local-time").textContent = new Intl.DateTimeFormat(undefined, {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      timeZoneName: "short"
-    }).format(premiereTime);
-    const updatePremiereCountdown = () => {
-      const remaining = premiereTime - Date.now();
-      if (remaining <= 0) {
-        premiereCountdown.textContent = "The premiere has started";
-        window.clearInterval(premiereCountdownInterval);
-        return;
-      }
-
-      const seconds = Math.floor(remaining / 1000);
-      const units = [
-        [Math.floor(seconds / 86400), "day"],
-        [Math.floor((seconds % 86400) / 3600), "hour"],
-        [Math.floor((seconds % 3600) / 60), "minute"],
-        [seconds % 60, "second"]
-      ];
-      premiereCountdown.textContent = units
-        .map(([value, unit]) => `${value} ${unit}${value === 1 ? "" : "s"}`)
-        .join(", ");
-    };
-    const premiereCountdownInterval = window.setInterval(updatePremiereCountdown, 1000);
-    updatePremiereCountdown();
-
     const episodeCharacters = ["Florence", "Sil", "Kaz", "March", "Giryn" ];
     const episodeStatFields = [
       "Hope",
@@ -2384,6 +2330,13 @@
         Kaz: { Hope: 2, Fear: 1, "Hope Spent": 4, "Damage Dealt": 5, "Damage Taken": 3, Stress: 0, "Stress Relieved": 0, "Armor Spent": 2, HDYWTDT: 0, "Critical Success": 0 },
         Sil: { Hope: 0, Fear: 3, "Hope Spent": 1, "Damage Dealt": 2, "Damage Taken": 1, Stress: 1, "Stress Relieved": 0, "Armor Spent": 1, HDYWTDT: 1, "Critical Success": 0 },
         Giryn: { Hope: 3, Fear: 1, "Hope Spent": 5, "Damage Dealt": 2, "Damage Taken": 4, Stress: 1, "Stress Relieved": 0, "Armor Spent": 2, HDYWTDT: 0, "Critical Success": 0 }
+      },
+      6: {
+        Florence: { Hope: 4, Fear: 1, "Hope Spent": 7, "Damage Dealt": 6.5, "Damage Taken": 6, Stress: 3, "Stress Relieved": 4, "Armor Spent": 2, HDYWTDT: 1, "Critical Success": 0 },
+        March: { Hope: 0, Fear: 5, "Hope Spent": 3, "Damage Dealt": 4.5, "Damage Taken": 4, Stress: 4, "Stress Relieved": 6, "Armor Spent": 2, HDYWTDT: 1, "Critical Success": 0 },
+        Kaz: { Hope: 3, Fear: 2, "Hope Spent": 8, "Damage Dealt": 5.5, "Damage Taken": 6, Stress: 9, "Stress Relieved": 8, "Armor Spent": 2, HDYWTDT: 0, "Critical Success": 0 },
+        Sil: { Hope: 3, Fear: 1, "Hope Spent": 2, "Damage Dealt": 4, "Damage Taken": 1, Stress: 1, "Stress Relieved": 2, "Armor Spent": 2, HDYWTDT: 0, "Critical Success": 0 },
+        Giryn: { Hope: 2, Fear: 3, "Hope Spent": 1, "Damage Dealt": 1.5, "Damage Taken": 8, Stress: 4, "Stress Relieved": 6, "Armor Spent": 4, HDYWTDT: 1, "Critical Success": 0 }
       }
     };
     const renderEpisodeStats = () => {
